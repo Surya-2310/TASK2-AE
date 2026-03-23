@@ -10,6 +10,8 @@
 </center>
   <script>
    
+   let btn = document.getElementById("btn");
+
     function throttle(load, timer) {
       let lastTime = 0;
 
@@ -29,7 +31,7 @@
     }
     const throttledClick = throttle(Clickhere, 1000);
 
-    document.getElementById("btn").addEventListener("click", throttledClick);
+   btn.addEventListener("click", throttledClick);
 
   </script>
 
