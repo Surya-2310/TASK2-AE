@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Debounce</title>
+</head>
+<body>
+
+  <h2>Debounce Task</h2>
+  <input type="text" id="search"/>
+
+  <script>
+
+        let input = document.getElementById("search");
+    
+    function debounce(run, time) {
+      let timer; 
+
+      return function () {
+       
+        clearTimeout(timer);
+
+        timer = setTimeout(function () {
+          run();
+        }, time);
+
+      };
+    }
+
+    function searchData() {
+      let value =input.value;
+      console.log("Searching:", value);
+    }
+
+       let Search = debounce(searchData, 1000);
+      input.addEventListener("input", Search);
+
+  </script>
+</body>
+</html>

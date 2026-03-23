@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Throttle Running Demo</title>
+</head>
+<body>
+<center>
+  <h2>Throttle Working </h2>
+  <button id="btn">Click Fast</button>
+</center>
+  <script>
+   
+    function throttle(load, timer) {
+      let lastTime = 0;
+
+      return function () {
+        let now = Date.now();
+
+        if (now - lastTime >= timer) {
+          lastTime = now;
+          load();
+        }
+      };
+    }
+
+    function Clickhere() 
+    {
+      console.log("Button clicked at:", new Date().toLocaleTimeString());
+    }
+    const throttledClick = throttle(Clickhere, 1000);
+
+    document.getElementById("btn").addEventListener("click", throttledClick);
+
+  </script>
+
+</body>
+</html>
